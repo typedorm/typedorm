@@ -563,3 +563,14 @@ test('reverse transforms key schema to attributes with proper value types', () =
     active: true,
   });
 });
+
+test('keeps zero as an aliased sort key on a sparse index', () => {
+  const user = new UserAttrAlias();
+  user.id = '111';
+  user.age = 0;
+
+  expect(transformer.toDynamoEntity(user)).toMatchObject({
+    age: 0,
+    LSI1SK: 0,
+  });
+});

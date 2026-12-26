@@ -1448,3 +1448,15 @@ test('errors when querying unknown index', () => {
     'Requested to query items from index "LSI1", but no such index exists on entity.'
   );
 });
+
+test('preserves zero in an index sort key equality condition', () => {
+  const query = transformer.toDynamoQueryItem<User, UserGSI1>(
+    User,
+    {status: '13'},
+    {queryIndex: 'GSI1', keyCondition: {EQ: 0}}
+  );
+
+  expect(query.ExpressionAttributeValues).toMatchObject({
+    ':KY_CE_GSI1SK': 0,
+  });
+});
