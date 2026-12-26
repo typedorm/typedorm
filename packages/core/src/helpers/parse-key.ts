@@ -14,11 +14,7 @@ export function parseKey<Entity>(
   if (isKeyOfTypeAliasSchema(key)) {
     const aliasAttr = key.alias as string;
     const aliasValue = (dict as any)[aliasAttr];
-    if (aliasValue) {
-      return aliasValue;
-    }
-
-    if (!aliasValue) {
+    if (!aliasValue && aliasValue !== 0) {
       const error = new Error(
         `"attribute alias ${key} was found but it's value could not be resolved.`
       );

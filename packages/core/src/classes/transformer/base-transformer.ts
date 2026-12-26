@@ -124,12 +124,7 @@ export abstract class BaseTransformer {
         // if current index marked as sparse and one or more attribute is missing value, do not add it to schema
         if (metadata.isSparse) {
           const doesAllAttributesHaveValue = Object.keys(attributes).every(
-            attr => {
-              if (!currentParsedIndex[attr]) {
-                return false;
-              }
-              return true;
-            }
+            attr => currentParsedIndex[attr] === 0 || !!currentParsedIndex[attr]
           );
 
           if (!doesAllAttributesHaveValue) {

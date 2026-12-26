@@ -46,3 +46,7 @@ describe('parseKey()', () => {
     );
   });
 });
+
+test('preserves numeric zero for a key alias', () => {
+  expect(parseKey({alias: 'status'}, {status: 0})).toBe(0);
+});
